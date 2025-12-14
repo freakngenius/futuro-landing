@@ -1,7 +1,12 @@
+import { useAuth } from "@/_core/hooks/useAuth";
 import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { BetaSignupDialog } from "@/components/BetaSignupDialog";
 
 export default function Home() {
+  const { user, loading, error, isAuthenticated, logout } = useAuth();
   const [mounted, setMounted] = useState(false);
+  const [signupDialogOpen, setSignupDialogOpen] = useState(false);
 
   useEffect(() => {
     setMounted(true);
@@ -18,7 +23,7 @@ export default function Home() {
         }}
       />
       
-      {/* Overlay for better text contrast if needed, though design is light-on-light */}
+      {/* Overlay for better text contrast */}
       <div className="absolute inset-0 z-10 bg-white/30 backdrop-blur-[2px]" />
 
       {/* Main Content */}
@@ -36,10 +41,29 @@ export default function Home() {
           />
         </div>
 
-        {/* Coming Soon Text - Removed as it is part of the logo image */}
+        {/* Sign Up Section */}
+        <div 
+          className={`mt-12 transition-all duration-1000 delay-300 ease-out transform ${
+            mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+          }`}
+        >
+          <h2 className="text-2xl md:text-3xl font-semibold text-foreground mb-6">
+            Apply for early access beta testing
+          </h2>
+          <Button
+            onClick={() => setSignupDialogOpen(true)}
+            size="lg"
+            style={{ backgroundColor: "#7054ea" }}
+            className="text-white hover:opacity-90 px-8 py-6 text-lg font-medium"
+          >
+            Sign up
+          </Button>
+        </div>
       </main>
 
-      {/* Footer / Copyright (Optional, keeping it minimal as per design) */}
+      <BetaSignupDialog open={signupDialogOpen} onOpenChange={setSignupDialogOpen} />
+
+      {/* Footer / Copyright */}
       <footer className="absolute bottom-8 z-20 text-muted-foreground text-sm opacity-50">
         &copy; {new Date().getFullYear()} Futuro. All rights reserved.
       </footer>
